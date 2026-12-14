@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#748e4c">
+<meta name="description" content="CV of Shumirai Gunzo, Computer Science and Information Systems graduand at Rhodes University.">
+<title>CV | Shumirai Gunzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#748e4c;
+    --olive-deep:#5b7139;
+    --leaf:#e6ead9;
+    --paper:#fbfaf5;
+    --ink:#40382f;
+    --muted:#716b62;
+    --brown:#936639;
+    --brown-deep:#7f4f24;
+    --serif:'Playfair Display','Times New Roman',serif;
+    --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    min-height:100vh;margin:0;padding:24px;
+    color:var(--ink);font:400 1rem/1.55 var(--sans);
+    background:
+      radial-gradient(ellipse at 0% 100%,rgba(127,79,36,.2),transparent 50%),
+      linear-gradient(150deg,#7d975a,var(--olive) 52%,var(--olive-deep));
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+  .page-actions{
+    max-width:1100px;margin:0 auto 16px;display:flex;justify-content:space-between;
+    align-items:center;gap:12px;color:#fff;
+  }
+  .back-link,.print-button,.pdf-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:42px;padding:8px 16px;border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;background:rgba(60,73,42,.28);color:inherit;
+    font:500 .95rem var(--sans);text-decoration:none;cursor:pointer;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .back-link:hover,.print-button:hover,.pdf-link:hover{background:var(--brown);transform:translateY(-1px)}
+  .resume{
+    max-width:1100px;margin:0 auto;overflow:hidden;
+    background:var(--paper);box-shadow:0 20px 60px rgba(38,42,27,.24);
+  }
+  .resume-header{
+    padding:48px clamp(28px,6vw,68px) 38px;
+    border-bottom:1px solid #e6e2d9;
+  }
+  .eyebrow{
+    color:var(--brown);font-size:.78rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  h1{
+    margin:8px 0 4px;color:var(--brown-deep);
+    font:400 clamp(2.7rem,7vw,4.7rem)/1.08 var(--serif);
+  }
+  .headline{color:var(--muted);font-size:.95rem;font-weight:600;letter-spacing:.16em}
+  .resume-body{display:grid;grid-template-columns:minmax(230px,31%) 1fr}
+  .sidebar{
+    padding:36px clamp(22px,4vw,42px) 48px;
+    background:#e9ede4;
+  }
+  .main-content{padding:36px clamp(24px,4.5vw,52px) 52px}
+  section+section{margin-top:30px}
+  h2{
+    margin:0 0 14px;color:var(--brown-deep);
+    font:500 1.28rem/1.25 var(--serif);
+  }
+  .sidebar h2{
+    padding-bottom:8px;border-bottom:1px solid rgba(91,113,57,.22);
+    color:var(--olive-deep);font:600 .8rem/1.3 var(--sans);
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  .contact-list,.plain-list,.reference-list{list-style:none;padding:0}
+  .contact-list li+li{margin-top:6px}
+  .contact-list a{text-decoration-color:rgba(147,102,57,.4);text-underline-offset:3px;overflow-wrap:anywhere}
+  .contact-list a:hover{color:var(--brown-deep)}
+  .education-item+.education-item,.reference-item+.reference-item{margin-top:18px}
+  .education-item h3,.reference-item h3{
+    margin:0;color:var(--ink);font-size:1.04rem;font-weight:600;line-height:1.35;
+  }
+  .education-item p,.reference-item p{margin:2px 0;color:var(--muted);font-size:.93rem}
+  .date{color:var(--brown);font-size:.88rem;font-weight:600}
+  .muted{color:var(--muted);font-weight:400}
+  .plain-list li+li{margin-top:5px}
+  .reference-item a{overflow-wrap:anywhere;text-decoration-color:rgba(147,102,57,.4);text-underline-offset:3px}
+  .overview{font-size:1.04rem;line-height:1.75}
+  .job{
+    position:relative;padding-left:22px;border-left:2px solid #e2e5dc;
+  }
+  .job+.job{margin-top:24px}
+  .job:before{
+    content:"";position:absolute;top:7px;left:-7px;width:12px;height:12px;
+    border-radius:50%;background:var(--brown);
+  }
+  .job-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .job h3{margin:0;font-size:1.08rem;font-weight:600;line-height:1.4}
+  .job-date{flex:none;color:var(--muted);font-size:.78rem;font-weight:600;text-align:right}
+  .organization{margin:2px 0 5px;color:var(--brown);font-weight:600}
+  .job ul,.item-list{margin:0;padding-left:19px}
+  .job li,.item-list li{padding-left:3px}
+  .skills-list{columns:2;column-gap:34px}
+  .skills-list li{break-inside:avoid}
+  .resume-footer{
+    display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+    padding:20px 24px;background:linear-gradient(90deg,var(--brown-deep),var(--brown) 50%,var(--brown-deep));
+    color:var(--leaf);font-size:.92rem;
+  }
+  .resume-footer a{text-underline-offset:3px}
+  @media(max-width:700px){
+    body{padding:14px}
+    .resume-body{grid-template-columns:1fr}
+    .sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;padding:28px 24px}
+    .sidebar section+section{margin-top:0}
+    .main-content{padding:30px 24px 40px}
+  }
+  @media(max-width:480px){
+    body{padding:10px}
+    .page-actions{align-items:stretch}
+    .back-link,.print-button,.pdf-link{padding:8px 12px;font-size:.88rem}
+    .resume-header{padding:34px 22px 28px}
+    .headline{font-size:.75rem;letter-spacing:.12em}
+    .sidebar{grid-template-columns:1fr}
+    .sidebar section+section{margin-top:4px}
+    .job-heading{display:block}
+    .job-date{display:block;text-align:left}
+    .skills-list{columns:1}
+  }
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{min-height:0;padding:0;background:#fff;color:#222;font-size:9.5pt}
+    .page-actions{display:none}
+    .resume{max-width:none;overflow:visible;box-shadow:none}
+    .resume-header{padding:18px 26px 16px}
+    h1{font-size:34pt}
+    .resume-body{grid-template-columns:30% 70%}
+    .sidebar,.main-content{padding:20px 22px}
+    section+section{margin-top:20px}
+    .resume-footer{padding:12px;background:#fff;color:#333;border-top:1px solid #ddd}
+    a{text-decoration:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .back-link,.print-button,.pdf-link{transition:none}
+  }
+</style>
+</head>
+<body>
+<nav class="page-actions" aria-label="CV page actions">
+  <a class="back-link" href="index.html">← Back to home</a>
+  <div>
+    <a class="pdf-link" href="S.%20Gunzo%20CV.pdf" download>Download PDF</a>
+    <button class="print-button" type="button" onclick="window.print()">Print CV</button>
+  </div>
+</nav>
+
+<article class="resume">
+  <header class="resume-header">
+    <p class="eyebrow">Curriculum Vitae</p>
+    <h1>Shumirai Gunzo</h1>
+    <p class="headline">Computer Science &amp; Information Systems Graduand</p>
+  </header>
+
+  <div class="resume-body">
+    <aside class="sidebar" aria-label="Contact and background">
+      <section>
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li><a href="tel:+27638700790">+27 63 870 0790</a></li>
+          <li><a href="mailto:shumigunzo@gmail.com">shumigunzo@gmail.com</a></li>
+          <li><a href="https://github.com/oznugget" target="_blank" rel="noopener">github.com/oznugget</a></li>
+          <li><a href="https://www.linkedin.com/in/shumirai-gunzo-312071240/" target="_blank" rel="noopener">linkedin.com/in/shumirai-gunzo-312071240/</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="education-item">
+          <h3>Rhodes University</h3>
+          <p>BSc Computer Science &amp; Information Systems</p>
+          <p class="date">2024–2027</p>
+        </div>
+        <div class="education-item">
+          <h3>St George’s College, Harare</h3>
+          <p>Cambridge GCE Advanced Level Certificate</p>
+          <p class="date">2021–2022</p>
+        </div>
+        <div class="education-item">
+          <h3>Dominican Convent, Harare</h3>
+          <p>Cambridge IGCSE Certificate</p>
+          <p class="date">2017–2020</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul class="plain-list">
+          <li>English <span class="muted">(Fluent)</span></li>
+          <li>Shona <span class="muted">(Fluent)</span></li>
+          <li>French <span class="muted">(Elementary)</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>References</h2>
+        <div class="reference-item">
+          <h3>Dr Stones Chindipha</h3>
+          <p>Lecturer, Rhodes University</p>
+          <p><a href="mailto:s.chindipha@ru.ac.za">s.chindipha@ru.ac.za</a></p>
+        </div>
+        <div class="reference-item">
+          <h3>Ms Naledi Manala</h3>
+          <p>Executive Management, Trash-It</p>
+          <p><a href="mailto:naledimanala@gmail.com">naledimanala@gmail.com</a></p>
+        </div>
+        <div class="reference-item">
+          <h3>Mrs. Margaret Warren-Codrington</h3>
+          <p>Guidance &amp; Counselling Office, St George’s</p>
+          <p><a href="mailto:careers@stgeorges.co.zw">careers@stgeorges.co.zw</a></p>
+        </div>
+      </section>
+    </aside>
+
+    <div class="main-content">
+      <section>
+        <h2>Professional Overview</h2>
+        <p class="overview">Detail-oriented Computer Science student, expected to graduate in March 2027, with a strong foundation in Java, Python, and web technologies. Passionate about computational problem-solving and seeking to leverage academic experience in a full-stack development or technology consultancy role.</p>
+      </section>
+
+      <section>
+        <h2>Work Experience</h2>
+        <article class="job">
+          <div class="job-heading">
+            <h3>Student Tutor <span class="muted">(Part Time)</span></h3>
+            <p class="job-date">FEB 2025 – PRESENT</p>
+          </div>
+          <p class="organization">Rhodes University</p>
+          <ul>
+            <li>Tutor first-year courses in the Computer Science department.</li>
+            <li>Provide academic support to course students.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-heading">
+            <h3>Online Administrator <span class="muted">(Full Time)</span></h3>
+            <p class="job-date">FEB 2023 – NOV 2023</p>
+          </div>
+          <p class="organization">Trash-It (Clean Works Zw)</p>
+          <ul>
+            <li>Handled client communication, queries, and social media.</li>
+            <li>Managed data entry and records.</li>
+            <li>Maintained workflows and continuity of operations across the organisation.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul class="item-list skills-list">
+          <li>Java</li>
+          <li>Python</li>
+          <li>SQL, NoSQL</li>
+          <li>Elm</li>
+          <li>Tableau</li>
+          <li>Power BI</li>
+          <li>Project Management</li>
+          <li>Problem solving</li>
+          <li>HTML, CSS, JavaScript, PHP</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul class="item-list">
+          <li>Community Report-making System</li>
+          <li>Thrift Store Web Development System</li>
+          <li>E-commerce MongoDB Command Line App</li>
+          <li>Brick Breaker Game</li>
+          <li>ML Iris Flower Predictor</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Awards</h2>
+        <ul class="item-list">
+          <li>2026 — Third Year Information Systems, Best Group Project Award</li>
+          <li>2026 — Developer’s Society Group Hackathon, third place</li>
+          <li>2022 — Think Afrika “Youth Towards Sustainable Development” competition, fourth place</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Volunteering</h2>
+        <ul class="item-list">
+          <li>Projects with the Kangela Foundation, 2022–present</li>
+          <li>Developer’s Society Tutor, 2026</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer class="resume-footer">
+    <a href="index.html">Home</a>
+    <span aria-hidden="true">·</span>
+    <a href="mailto:shumigunzo@gmail.com">shumigunzo@gmail.com</a>
+  </footer>
+</article>
+</body>
+</html>
